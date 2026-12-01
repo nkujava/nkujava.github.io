@@ -40,7 +40,7 @@
       <div class="inline-links"><a href="#projects">View my projects <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/nathan-kujava-180a94351/">LinkedIn <span aria-hidden="true">↗</span></a></div></div>
     </div></section>
     <section class="interest-band" aria-labelledby="interests-heading"><div class="container"><h2 id="interests-heading">Interests</h2><div class="interest-grid"><div><span aria-hidden="true">01</span><h3>Automation</h3></div><div><span aria-hidden="true">02</span><h3>Human-Robot Interaction</h3></div><div><span aria-hidden="true">03</span><h3>Computational Neuroscience</h3></div></div></div></section>
-    <section class="section" id="projects" aria-labelledby="projects-heading"><div class="container"><div class="section-heading"><h2 id="projects-heading">Selected Projects</h2><p>Localization, motion planning, and simulation with Wisconsin Autonomous.</p></div><div class="project-grid"><article class="project" id="localization-project">
+    <section class="section" id="projects" aria-labelledby="projects-heading"><div class="container"><div class="section-heading"><h2 id="projects-heading">Selected Projects</h2><p>Localization, motion planning, vehicle control, and simulation.</p></div><div class="project-grid"><article class="project" id="localization-project">
       <div class="project-intro"><span class="project-number">01</span><p class="eyebrow">State estimation</p><h3>Autonomous Vehicle Localization</h3><p>Estimating vehicle motion when GPS is unavailable, with wheel odometry, inertial measurements, and an extended Kalman filter.</p></div>
       <details><summary>Explore project <span aria-hidden="true">+</span></summary><div class="case-body">
         <p class="details">Wisconsin Autonomous · SAE AutoDrive</p>
@@ -286,6 +286,62 @@
             </figcaption>
           </figure>
         </section></div></div></details>
+    </article><article class="project" id="autopitman-project">
+      <div class="project-intro"><span class="project-number">04</span><p class="eyebrow">Vehicle control</p><h3>AutoPitman: Autonomous PIT Maneuver Controller</h3><p>Coordinating vehicle alignment, simulated contact, and post-collision recovery with a finite-state controller in BeamNG.tech.</p></div>
+      <details><summary>Explore project <span aria-hidden="true">+</span></summary><div class="case-body">
+        <p class="details">Autonomous-PITMAN &middot; Simulation-based control project</p>
+        <p class="details">Technologies: Python, BeamNG.tech, BeamNGpy, PI/PD control, YAML, and unittest.</p>
+
+        <h4>Motivation</h4>
+        <p>
+          A simulated precision immobilization technique (PIT) maneuver presents
+          a control problem that changes sharply at contact. The pursuing vehicle
+          must match a moving vehicle's position and speed, initiate the maneuver,
+          and then respond to its own changing stability. AutoPitman explores
+          those transitions using simulator ground-truth position, velocity,
+          and heading.
+        </p>
+
+        <h4>My contribution</h4>
+        <p>
+          I developed the Python controller and simulator integration, separating
+          the control logic from BeamNGpy so it can be tested without launching
+          the simulator. The state machine coordinates chase, alignment, PIT,
+          recovery, and stopping. BeamNG's built-in chase AI handles the distant
+          approach; my controller takes over near the alignment point to command
+          steering, throttle, and braking.
+        </p>
+
+        <h4>How it works</h4>
+        <p>
+          During alignment, the controller transforms relative position into
+          the lead vehicle's coordinate frame. Lookahead steering tracks an
+          offset line, while PI speed control closes the longitudinal gap and
+          matches speed. Alignment and contact geometry scale with vehicle
+          dimensions, and position, speed, and heading tolerances determine
+          when the controller enters the PIT state.
+        </p>
+        <p>
+          During the maneuver, a stability predictor extrapolates yaw rate,
+          sideslip, and heading error using filtered rates of change. Predicted
+          threshold violations trigger recovery, where PD steering damps yaw
+          and restores the reference heading. Braking and speed matching respond
+          to the lead vehicle's motion, with hysteresis and hold times governing
+          transitions back to alignment or into stopping.
+        </p>
+
+        <h4>Testing and scope</h4>
+        <p>
+          The simulator loop supports a 20 Hz control rate with deterministic
+          stepping or real-time operation. YAML configurations define vehicle
+          scenarios and controller parameters. Offline unit tests exercise
+          coordinate transforms, vehicle-size scaling, state transitions, and
+          recovery behavior. This project uses simulated vehicle state rather
+          than a perception pipeline; it does not establish real-world maneuver
+          performance.
+        </p>
+        <div class="inline-links"><a href="https://github.com/nkujava/Autonomous-PITMAN">View source code on GitHub</a></div>
+      </div></details>
     </article></div></div></section>
     <section class="section muted-section" id="experience" aria-labelledby="experience-heading"><div class="container narrow"><div class="section-heading"><h2 id="experience-heading">Research &amp; Experience</h2></div><div class="timeline"><article class="timeline-entry" id="people-robots-research"><h3>People and Robots Laboratory</h3>
         <p class="details">Undergraduate Research Assistant · Madison, WI<br>April 2026 – Present</p>
